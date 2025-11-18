@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>صندوقچهٔ ملکه</title>
+
+<style>
+:root{
+  --gold:#d8b35a;
+  --muted:#c7bdb3;
+}
+
+/* پس‌زمینه تصادفی مخملی */
+body{
+  margin:0;
+  font-family:Tahoma,"Arial",sans-serif;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  padding:26px;
+  background:black;
+  transition:background 1s ease;
+}
+
+.container{width:100%;max-width:760px;text-align:center}
+
+/* ————— متن‌ها ————— */
+.malakeh-title{
+  font-size:28px;
+  font-weight:bold;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+
+.header{color:var(--muted);margin-bottom:12px;font-size:14px}
+
+.chest-wrap{position:relative;width:360px;margin:0 auto}
+.chest-img{width:100%;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,0.55)}
+.lock-btn{
+  position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+  width:84px;height:84px;border-radius:50%;
+  background:linear-gradient(180deg,#111,#000);
+  border:3px solid rgba(216,179,90,0.13);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.lock-icon{
+  width:48px;height:48px;border-radius:10px;
+  background:linear-gradient(180deg,#d9c07a,#b58f3a);
+  display:flex;align-items:center;justify-content:center;
+  color:#111;font-size:22px;
+}
+.hint{margin:10px 0;color:var(--muted);font-size:14px}
+
+/* ————— کارت فال ————— */
+.card{
+  display:none;
+  background:rgba(255,255,255,0.03);
+  border-radius:16px;
+  padding:18px;
+  margin-top:22px;
+  border:1px solid rgba(216,179,90,0.05);
+  box-shadow:0 20px 48px rgba(0,0,0,0.6);
+  text-align:right;
+}
+
+.section-title{
+  text-align:center;
+  color:var(--gold);
+  font-size:20px;
+  margin-bottom:12px;
+  font-weight:700;
+}
+
+.f-item{
+  opacity:0;
+  transform:translateY(18px);
+  transition:all .6s ease;
+  margin:14px 0;
+  font-size:16px;
+  padding-bottom:6px;
+}
+.f-item.show{opacity:1;transform:translateY(0)}
+
+.controls{
+  display:none;
+  justify-content:center;
+  gap:12px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:2px solid rgba(216,179,90,0.15);
+  background:transparent;
+  color:var(--gold);
+  cursor:pointer;font-weight:600;
+}
+.btn:hover{background:var(--gold);color:#111}
+
+.follow{
+  background:linear-gradient(90deg,#d7b86a,#b88a3b);
+  color:#111;border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(216,179,90,0.08)
+}
+
+.footer-note{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:18px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <div class="malakeh-title">روزِ ملکه</div>
+
+  <div class="header">برای آشکار شدن راز امروز روی قفل صندوقچه کلیک کن</div>
+
+  <div class="chest-wrap">
+      <img id="chestImg" class="chest-img" src="CHEST_IMAGE_DATA" alt="صندوقچه">
+      <button id="lockBtn" class="lock-btn"><div class="lock-icon">🔒</div></button>
+      <div id="hint" class="hint">برای باز شدن صندوقچه روی قفل کلیک کن</div>
+  </div>
+
+  <div id="card" class="card">
+
+    <div class="section-title">فال امروز</div>
+
+    <div id="item1" class="f-item">📜 نظر حافظ: <span id="poem"></span></div>
+    <div id="item2" class="f-item">🌙 تعبیر: <span id="meaning"></span></div>
+    <div id="item3" class="f-item">👗 استایل پیشنهادی روز: <span id="style"></span></div>
+    <div id="item4" class="f-item">🐾 حیوان درون تو: <span id="animal"></span></div>
+    <div id="item5" class="f-item">✨ ویژگی حیوان: <span id="trait"></span></div>
+    <div id="item6" class="f-item">🔢 عدد شانس روز: <span id="lucky"></span></div>
+    <div id="item7" class="f-item">⏳ ساعت طلایی: <span id="goldtime"></span></div>
+    <div id="item8" class="f-item">🎨 رنگ شانس: <span id="color"></span></div>
+
+    <div class="controls" id="controls">
+      <button class="btn" id="downloadBtn">⬇️ دانلود</button>
+      <a class="follow" href="https://instagram.com/__queens_magic__" target="_blank">👑 دنبال کردن ملکه</a>
+      <button class="btn" id="shareBtn">📤 اشتراک‌گذاری</button>
+    </div>
+
+    <div class="footer-note">به قصر ملکه بپیوند… <strong>رازِ هر روزت در صندوقچه پنهان است.</strong></div>
+  </div>
+
+</div>
+
+<script>
+/* ——— پس‌زمینه مخملی تصادفی ——— */
+const velvetColors = [
+  "#0a0b28","#120d33","#1a0f2c","#0e0b1f","#06101d",
+  "#1a0f0f","#1f0a14","#00121f","#0c0c24"
+];
+document.body.style.background = velvetColors[Math.floor(Math.random()*velvetColors.length)];
+
+/* ——— داده‌های فال ——— */
+const POEMS = [
+  {poem:"دوش دیدم که ملائک در میخانه زدند", taabir:"درهای بسته گشوده می‌شود و نسیم رحمت بر تو می‌وزد."},
+  {poem:"هر نفس آواز عشق می‌رسد از چپ و راست", taabir:"نشانه‌ای از حضور لطف در مسیر تو آشکار است."},
+  {poem:"گفتم غم تو دارم، گفتا غمت سرآید", taabir:"صبری که کشیدی به بار می‌نشیند."},
+  {poem:"ساقیا آمدن عید مبارک بادت", taabir:"نو شدن و شکوفایی به سوی تو می‌آید."},
+  {poem:"در ازل پرتو حسنت ز تجلی دم زد", taabir:"نوری تازه بر مسیرت می‌تابد."}
+];
+
+const ANIMALS = [
+  {name:"شیر", trait:"روحت آتشین است و قدم‌هایت بر زمین حکم فرمان‌روایی دارد."},
+  {name:"روباه", trait:"ذکاوتی پنهان در نگاهت می‌درخشد و راه‌ها برایت نرم می‌شوند."},
+  {name:"عقاب", trait:"چشم دلت از فرازها می‌نگرد و حقیقت را زودتر از دیگران لمس می‌کنی."},
+  {name:"گرگ", trait:"وفاداری‌ات خنیاگر وجودت است و قدرتت آرام اما شکست‌ناپذیر."},
+  {name:"قو", trait:"وقار در رفتارت موج می‌زند و لطافتت بر دل‌ها می‌نشیند."}
+];
+
+const COLORS = ["طلایی","مشکی","بنفش","لاچوردی","فیروزه‌ای","زمردی","نقره‌ای","سفید مه‌آلود","آبی دریا"];
+
+const STYLES = [
+  {cloth:"پیراهن بلند مینیمال", acc:"گردنبند نقره‌ای ظریف", perfume:"عطر گل‌های سفید"},
+  {cloth:"کت کوتاه کژوال", acc:"دستبند چرمی", perfume:"عطر مرکبات تازه"},
+  {cloth:"مانتو رسمی ساده", acc:"گوشواره میخی", perfume:"عطر صندل چوبی"}
+];
+
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function minuteToHHMM(min){
+  const h=Math.floor(min/60), m=min%60;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+}
+
+/* ——— ایجاد فال ——— */
+function createFortune(){
+  return {
+    poem: rand(POEMS),
+    animal: rand(ANIMALS),
+    color: rand(COLORS),
+    style: rand(STYLES),
+    lucky: randInt(1,12),
+    start: randInt(8*60, 20*60)
+  };
+}
+const F = createFortune();
+
+/* ——— پر کردن ——— */
+function populate(){
+  document.getElementById("poem").textContent = F.poem.poem;
+  document.getElementById("meaning").textContent = F.poem.taabir;
+  document.getElementById("animal").textContent = F.animal.name;
+  document.getElementById("trait").textContent = F.animal.trait;
+  document.getElementById("color").textContent = F.color;
+  document.getElementById("lucky").textContent = F.lucky;
+  document.getElementById("style").textContent =
+    F.style.cloth+"، "+F.style.acc+"، "+F.style.perfume;
+  document.getElementById("goldtime").textContent =
+    minuteToHHMM(F.start)+" تا "+minuteToHHMM(F.start+120);
+}
+
+/* ——— نمایش ترتیبی ——— */
+function reveal(){
+  const card=document.getElementById("card");
+  card.style.display="block";
+  const list=[...document.querySelectorAll(".f-item")];
+  let i=0;
+  function step(){
+    if(i>=list.length) return;
+    list[i].classList.add("show");
+    i++; setTimeout(step,420);
+  }
+  step();
+}
+
+/* ——— باز شدن صندوقچه (بدون تغییر ظاهر، فقط شروع فال) ——— */
+document.getElementById("lockBtn").onclick = ()=>{
+  populate();
+  reveal();
+  setTimeout(()=>document.getElementById("controls").style.display="flex", 420*9);
+};
+
+/* ——— دانلود ——— */
+document.getElementById("downloadBtn").onclick = () =>{
+  const text = [...document.querySelectorAll(".f-item")]
+     .map(e=>e.innerText).join("\n");
+  const blob = new Blob([text],{type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="فال-امروز.txt"; a.click();
+};
+
+/* ——— اشتراک گذاری ——— */
+document.getElementById("shareBtn").onclick = () =>{
+  const text = [...document.querySelectorAll(".f-item")]
+     .map(e=>e.innerText).join("\n");
+  if(navigator.share) navigator.share({title:"فال امروز من",text});
+  else prompt("متن فال:",text);
+};
+</script>
+
+</body>
+</html>
